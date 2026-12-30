@@ -1,0 +1,63 @@
+name: CI
+
+# Runs what the README asks for before a pull request: the type check, the
+# build and both test suites. The rule on main requires the last job, ci.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Fails if a rendered diagram stops agreeing with its .mmd.
+      - run: node docs/diagrams/check.mjs
+
+  # On Windows, because that is what the releases are built for.
+  integration:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The headless shell of the locked playwright-core, not the runner's own browser.
+      - run: npx playwright-core install chromium --only-shell
+      - run: npm run test:integration
+
+  # The one check that main requires. A new job is added to its needs. A job
+  # that fails, is cancelled or is skipped makes it fail.
+  ci:
+    if: ${{ always() }}
+    needs: [check, integration]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ]; done
