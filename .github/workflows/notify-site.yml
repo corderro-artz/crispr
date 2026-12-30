@@ -5,7 +5,7 @@ name: Update vaporsoft.dev
 # now rather than at its next half-hourly check.
 #
 # Needs one secret, SITE_DISPATCH_TOKEN: a fine-grained personal access token
-# with access to corderro-artz/corderro-artz.github.io only, and the
+# with access to vaporsoft-dev/vaporsoft-dev.github.io only, and the
 # "Contents: Read and write" permission. Without it this job exits cleanly and
 # the site picks the change up on its own schedule.
 
@@ -39,6 +39,6 @@ jobs:
             -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/repos/corderro-artz/corderro-artz.github.io/dispatches \
+            https://api.github.com/repos/vaporsoft-dev/vaporsoft-dev.github.io/dispatches \
             -d "{\"event_type\":\"repo-updated\",\"client_payload\":{\"repo\":\"$REPO\"}}"
           echo "Asked vaporsoft.dev to rebuild for $REPO."
