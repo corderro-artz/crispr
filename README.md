@@ -1,5 +1,5 @@
-[![Vaporsoft](https://raw.githubusercontent.com/corderro-artz/corderro-artz.github.io/main/public/brand/vaporsoft/vaporsoft-logo.svg)](https://www.vaporsoft.dev)
-[![crispr](https://raw.githubusercontent.com/corderro-artz/corderro-artz.github.io/main/public/brand/crispr/crispr-icon.svg)](https://github.com/corderro-artz/crispr)
+[![Vaporsoft](https://raw.githubusercontent.com/vaporsoft-dev/vaporsoft-dev.github.io/main/public/brand/vaporsoft/vaporsoft-logo.svg)](https://www.vaporsoft.dev)
+[![crispr](https://raw.githubusercontent.com/vaporsoft-dev/vaporsoft-dev.github.io/main/public/brand/crispr/crispr-icon.svg)](https://github.com/vaporsoft-dev/crispr)
 
 # crispr
 
@@ -8,12 +8,12 @@
 crispr converts SVG files to PNG at any resolution by handing them to headless Chromium and capturing the result. Most converters reimplement the SVG specification and diverge from it in the details; crispr does not implement it at all, so text shaping, font hinting, filters, gradients, clip paths and blend modes come out exactly as a browser draws them. The part a screenshot cannot solve is fonts: an SVG naming a font the machine lacks still renders, silently substituted, and the output looks correct while being the wrong design. crispr detects that per text node over the DevTools Protocol and fetches the font the file actually asked for.
 
 **Access**  
-[![Release](https://img.shields.io/github/v/release/corderro-artz/crispr?label=Download&logo=github&logoColor=white)](https://github.com/corderro-artz/crispr/releases/latest)
+[![Release](https://img.shields.io/github/v/release/vaporsoft-dev/crispr?label=Download&logo=github&logoColor=white)](https://github.com/vaporsoft-dev/crispr/releases/latest)
 
 **Delivery**  
 [![Tests](https://img.shields.io/badge/tests-122%20passing-3d6b52)](#testing)
 [![Warnings](https://img.shields.io/badge/warnings-0-3d6b52)](#workflow-notes)
-[![Release](https://img.shields.io/github/v/tag/corderro-artz/crispr?sort=semver&label=Release&logo=git&logoColor=white)](https://github.com/corderro-artz/crispr/tags)
+[![Release](https://img.shields.io/github/v/tag/vaporsoft-dev/crispr?sort=semver&label=Release&logo=git&logoColor=white)](https://github.com/vaporsoft-dev/crispr/tags)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a11f31?logo=open-source-initiative&logoColor=white)](LICENSE)
 
 **Runtime**  
@@ -76,7 +76,7 @@ crispr takes one file, one directory, or several of both, converts every `.svg` 
 
 ## Installation
 
-Prebuilt Windows builds are on the [releases page](https://github.com/corderro-artz/crispr/releases/latest).
+Prebuilt Windows builds are on the [releases page](https://github.com/vaporsoft-dev/crispr/releases/latest).
 
 | Shape | Size | Node needed | For |
 | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ crispr keeps its font cache in `%LOCALAPPDATA%\crispr`, so a family is downloade
 To build from source:
 
 ```bash
-git clone https://github.com/corderro-artz/crispr.git
+git clone https://github.com/vaporsoft-dev/crispr.git
 cd crispr
 npm install
 npx playwright install chromium --only-shell
@@ -290,7 +290,7 @@ git push origin v0.1.0
 gh release create v0.1.0 build/release/*.zip
 ```
 
-- Targets: [GitHub Releases](https://github.com/corderro-artz/crispr/releases)
+- Targets: [GitHub Releases](https://github.com/vaporsoft-dev/crispr/releases)
 - Artefacts: portable, single file thin, and node-dependent zips, plus `MANIFEST.md`
 - Platform: Windows x64. The core is platform-neutral; only the builds are Windows.
 
@@ -308,15 +308,15 @@ gh release create v0.1.0 build/release/*.zip
 
 | Resource | URL |
 | --- | --- |
-| Repository | [github.com/corderro-artz/crispr](https://github.com/corderro-artz/crispr) |
-| Releases | [github.com/corderro-artz/crispr/releases](https://github.com/corderro-artz/crispr/releases) |
-| Tags | [Git tags](https://github.com/corderro-artz/crispr/tags) |
+| Repository | [github.com/vaporsoft-dev/crispr](https://github.com/vaporsoft-dev/crispr) |
+| Releases | [github.com/vaporsoft-dev/crispr/releases](https://github.com/vaporsoft-dev/crispr/releases) |
+| Tags | [Git tags](https://github.com/vaporsoft-dev/crispr/tags) |
 | Design specification | [docs/superpowers/specs](docs/superpowers/specs/2026-09-16-crispr-design.md) |
 | Implementation plan | [docs/superpowers/plans](docs/superpowers/plans/2026-09-16-crispr-cli.md) |
-| Issues | [github.com/corderro-artz/crispr/issues](https://github.com/corderro-artz/crispr/issues) |
-| Pull requests | [github.com/corderro-artz/crispr/pulls](https://github.com/corderro-artz/crispr/pulls) |
-| Actions | [github.com/corderro-artz/crispr/actions](https://github.com/corderro-artz/crispr/actions) |
-| Security | [GitHub security overview](https://github.com/corderro-artz/crispr/security) |
+| Issues | [github.com/vaporsoft-dev/crispr/issues](https://github.com/vaporsoft-dev/crispr/issues) |
+| Pull requests | [github.com/vaporsoft-dev/crispr/pulls](https://github.com/vaporsoft-dev/crispr/pulls) |
+| Actions | [github.com/vaporsoft-dev/crispr/actions](https://github.com/vaporsoft-dev/crispr/actions) |
+| Security | [GitHub security overview](https://github.com/vaporsoft-dev/crispr/security) |
 | License | [LICENSE](LICENSE) |
 | Vaporsoft | [vaporsoft.dev](https://www.vaporsoft.dev) |
 
